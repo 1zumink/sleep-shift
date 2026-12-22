@@ -84,6 +84,7 @@ button { font: inherit; color: inherit; }
 
 /* Три окна в один и тот же кадр сна */
 .peek { position: absolute; left: 0; top: 0; --s: clamp(46px, 5.4vw, 92px); }
+body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски нет, окну не на чем стоять */
 .peek i {
   --x: 0; --y: 0;
   position: absolute; width: var(--s); height: var(--s);
