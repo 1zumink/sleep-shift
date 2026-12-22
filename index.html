@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sleep-Shift</title>
+<meta name="claude:search" content="Лендинг дизайн-фикции Sleep-Shift: 3D-маска для сна, в которую входишь по скроллу, а дальше текст одной ночи летит сквозь зрителя. Внутри цена маски, четыре плана-острова, турнир спящих, риски, вопросы и футер. Белый лист и графитовая маска снаружи, ролики на весь экран внутри сна, скролл-сторителлинг.">
+
+<meta name="description" content="Sleep-Shift — дизайн-фикция: мягкая маска, которая берёт быстрый сон под контроль. Одна ночь изнутри и снаружи.">
+<link rel="preload" href="fonts/StyreneAWeb-Regular.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="models/mask.glb?v=15" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css?v=15">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+</head>
+<body>
+
+<!-- Шапка: графитовая снаружи сна, белая поверх роликов (body[data-world] ставит script.js) -->
+<header class="top">
+  <a class="logo" href="#top" data-go="top">Sleep-Shift</a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#night" data-go="night">Ночь</a>
+    <a href="#buy" data-go="buy">Планы</a>
+    <a href="#cup" data-go="cup">Турнир</a>
+    <a href="#risks" data-go="risks">Риски</a>
+    <a href="#faq" data-go="faq">Вопросы</a>
+  </nav>
+  <p class="clock"><span>Время сна</span> <b id="clock">23:40</b></p>
+</header>
+
+<!-- ===== Фиксированная сцена: WebGL (маска, видео сна, космос) → слои → текст ===== -->
+<div id="stage" aria-hidden="false">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div id="veil" aria-hidden="true"></div>
+
+  <!-- Первый экран над маской -->
+  <div id="hero" class="hero">
+    <!-- Окна в сон: держатся на маске, координаты даёт mask.js -->
+    <div class="peek" id="peek" aria-hidden="true"><i></i><i></i><i></i></div>
+    <h1>Сон,<br>по сценарию.</h1>
+    <p class="lead">Sleep-Shift — мягкая маска, которая берёт быстрый сон под контроль. Вы засыпаете как обычно, а внутри сна решаете, что будет дальше.</p>
+    <p class="hint">Листайте, чтобы надеть маску</p>
+    <div class="hero-side">
+      <p class="price-line"><b>Цена</b>Пока сон идёт по сценарию, своих снов у вас нет. Непрожитый день копится и однажды прорывается в сценарий.</p>
+      <p class="fic">Дизайн-фикция, учебный проект. Устройства не существует, ничего не продаётся и не собирается.</p>
+    </div>
+  </div>
+
+  <!-- Выноски на маске: маркер стоит на 3D-якоре из mask.js, линию к тексту ведёт script.js -->
+  <div class="callouts" aria-hidden="false">
+    <div class="callout" data-anchor="temple">
+      <svg class="lead-line" aria-hidden="true"><path pathLength="1"/></svg><i class="marker"></i>
+      <div class="callout-text">
+        <b>Висок</b>
+        Только ткань и 8 мм пены. Звук идёт сквозь ткань, твёрдых наушников нет. Здесь же тёплая точка — сигнал «вы во сне».
+      </div>
+    </div>
+    <div class="callout" data-anchor="clasp">
+      <svg class="lead-line" aria-hidden="true"><path pathLength="1"/></svg><i class="marker"></i>
+      <div class="callout-text">
+        <b>Застёжка</b>
+        Широкая мягкая липучка на затылке. Застёгивается одной рукой вслепую и не цепляет волосы.
+      </div>
+    </div>
+    <div class="callout" data-anchor="ear">
+      <svg class="lead-line" aria-hidden="true"><path pathLength="1"/></svg><i class="marker"></i>
+      <div class="callout-text">
+        <b>Ухо и подушка</b>
+        Маска закрывает уши целиком. Ложитесь на бок: между ухом и подушкой только мягкая часть маски.
+      </div>
+    </div>
+    <div class="callout" data-anchor="eyes">
+      <svg class="lead-line" aria-hidden="true"><path pathLength="1"/></svg><i class="marker"></i>
+      <div class="callout-text">
+        <b>Глаза</b>
+        Плотные чашки и вырез для носа: свет не проходит, на веки ничего не давит. Дальше — внутрь.
+      </div>
+    </div>
+  </div>
+
+  <!-- Слои поверх роликов (стрим, монтаж) добавляет overlays.js -->
+
+  <!-- ===== Полёт: сцены стоят на разной глубине. Какой ролик под ними — см. clips.js ===== -->
+  <main id="flight">
+
+    <section class="card scene" id="night">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M34 22c14-10 58-10 72 0 4 14-2 26-16 26-10 0-14-9-20-9s-10 9-20 9c-14 0-20-12-16-26z"/><path pathLength="1" d="M96 22c14-10 58-10 72 0 4 14-2 26-16 26-10 0-14-9-20-9s-10 9-20 9c-14 0-20-12-16-26z" class="hot"/></svg>
+      <p class="kicker" data-time="23:40">Вы ложитесь</p>
+      <h2>Две маски, одна ночь</h2>
+      <p>Маша касается своей маской вашей. У виска теплеет: пара собрана.</p>
+    </section>
+
+    <section class="card scene right" id="asleep">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 10H24V28H52V44H92V54H128V28H150V14H178V44H204V14H240"/><path pathLength="1" d="M150 14H178" class="hot thick"/><path pathLength="1" d="M204 14H240" class="hot thick"/></svg>
+      <p class="kicker" data-time="00:15">Засыпание</p>
+      <h2>Маска ждёт, пока вы уснёте сами</h2>
+      <p>Первый час — обычный сон. Потом маска тихо перехватывает быструю фазу.</p>
+    </section>
+
+    <section class="card scene" id="house">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 14C20 6 40 6 60 14S100 22 120 14 160 6 180 14 220 22 240 14" class="hot"/><path pathLength="1" d="M84 58V38L120 24 156 38V58Z"/><path pathLength="1" d="M112 58V44H128V58"/></svg>
+      <p class="kicker" data-time="01:15">Сон начинается</p>
+      <h2>Первый сон вы выбрали с вечера</h2>
+      <p>Дом под водой, дышать можно. Маска начинает его, когда приходит быстрая фаза.</p>
+    </section>
+
+    <section class="card scene" id="coop">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle pathLength="1" cx="98" cy="32" r="28"/><circle pathLength="1" cx="136" cy="32" r="28" class="hot"/></svg>
+      <p class="kicker" data-time="01:20">Кооп</p>
+      <h2>Маша входит в ваш сон</h2>
+      <p>Ходит, говорит и трогает сама. Менять место и погоду может только с вашего разрешения.</p>
+    </section>
+
+    <section class="card scene" id="stream">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M4 29V35"/><path pathLength="1" d="M14 24V40"/><path pathLength="1" d="M24 18V46" class="hot"/><path pathLength="1" d="M34 26V38"/><path pathLength="1" d="M44 12V52"/><path pathLength="1" d="M54 6V58"/><path pathLength="1" d="M64 20V44"/><path pathLength="1" d="M74 14V50" class="hot"/><path pathLength="1" d="M84 25V39"/><path pathLength="1" d="M94 8V56"/><path pathLength="1" d="M104 22V42"/><path pathLength="1" d="M114 16V48"/><path pathLength="1" d="M124 4V60" class="hot"/><path pathLength="1" d="M134 23V41"/><path pathLength="1" d="M144 12V52"/><path pathLength="1" d="M154 27V37"/><path pathLength="1" d="M164 19V45"/><path pathLength="1" d="M174 10V54" class="hot"/><path pathLength="1" d="M184 24V40"/><path pathLength="1" d="M194 17V47"/><path pathLength="1" d="M204 28V36"/><path pathLength="1" d="M214 22V42"/><path pathLength="1" d="M224 26V38" class="hot"/><path pathLength="1" d="M234 29V35"/></svg>
+      <p class="kicker" data-time="01:22">Снаружи</p>
+      <h2>Тимур не спит и смотрит ваш сон</h2>
+      <p>Картинка и звук — ему. Запах дыма и тепло огня — только вам и Маше.</p>
+    </section>
+
+    <section class="card scene" id="dragon" data-hold="0.9">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M120 40C104 14 70 8 30 16 52 22 62 32 66 44 84 36 102 36 120 40z" class="hot"/><path pathLength="1" d="M120 40C136 14 170 8 210 16 188 22 178 32 174 44 156 36 138 36 120 40z" class="hot"/><path pathLength="1" d="M0 60H240"/></svg>
+      <p class="kicker" data-time="01:28">Дракон проснулся</p>
+      <h2>Теперь вы летите на&nbsp;нём</h2>
+      <p>Учиться не нужно. Держитесь за шею и наклоняйтесь туда, куда хотите повернуть.</p>
+    </section>
+
+    <section class="card scene" id="kitchen">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 60H240"/><path pathLength="1" d="M70 6H130V34A24 24 0 0 1 106 58H94A24 24 0 0 1 70 34Z"/><path pathLength="1" d="M130 14H142A10 10 0 0 1 142 36H130"/><path pathLength="1" d="M180 60V50" class="hot"/></svg>
+      <p class="kicker" data-time="01:35">Другой масштаб</p>
+      <h2>Здесь вы ростом с ложку</h2>
+      <p>Во сне меняется и ваше тело. Стол тёплый, пирог пахнет на всю кухню.</p>
+    </section>
+
+    <section class="card scene" id="dream">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle class="dot sig" cx="32" cy="32" r="4"/><circle pathLength="1" cx="32" cy="32" r="12" class="sig"/><circle pathLength="1" cx="32" cy="32" r="22"/><path pathLength="1" d="M60 32H240"/></svg>
+      <p class="kicker" data-time="01:50">Сон слушается</p>
+      <h2>Вы хотите город. Он уже строится.</h2>
+      <p>Тёплая точка у виска — знак, что вы во сне и управляете им.</p>
+    </section>
+
+    <section class="card scene" id="montage">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 22H88V42H0Z"/><path pathLength="1" d="M104 22H150V42H104Z" class="sig"/><path pathLength="1" d="M166 22H240V42H166Z"/><path pathLength="1" d="M96 10V54"/><path pathLength="1" d="M158 10V54"/></svg>
+      <p class="kicker">Утром, монтаж</p>
+      <h2>Ночь лежит файлом</h2>
+      <p>Её можно пересмотреть, вырезать лишнее и отправить другу.</p>
+    </section>
+
+    <section class="card scene right" id="change" data-hold="1.5">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 32C20 4 40 4 60 32S100 60 120 32 160 4 180 32 220 60 240 32" class="hot"/><path pathLength="1" d="M0 32H240"/></svg>
+      <p class="kicker" data-time="01:51">Управление</p>
+      <h2>Сон меняют руками, шагом, словом</h2>
+      <p>Одно слово — и с неба падает водопад.</p>
+    </section>
+
+    <section class="card scene" id="train">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 40H240"/><circle class="dot hot" cx="30" cy="40" r="4"/><circle class="dot" cx="90" cy="40" r="3"/><circle class="dot" cx="150" cy="40" r="3"/><circle class="dot" cx="210" cy="40" r="3"/><path pathLength="1" d="M0 54C10 50 20 50 30 54S50 58 60 54 80 50 90 54 110 58 120 54 140 50 150 54 170 58 180 54 200 50 210 54 230 58 240 54"/></svg>
+      <p class="kicker" data-time="02:05">Сон ведёт сам</p>
+      <h2>Можно ничего не решать</h2>
+      <p>Поезд идёт сам, остановки уже в сценарии. Вмешаетесь, когда захотите.</p>
+    </section>
+
+    <section class="card scene" id="roofs">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 8Q120 20 240 8"/><path pathLength="1" d="M40 12V52Q60 44 80 52V14" class="hot"/><path pathLength="1" d="M96 15V56Q120 46 144 56V15"/><path pathLength="1" d="M160 14V50Q180 42 200 50V12"/></svg>
+      <p class="kicker" data-time="02:20">На ощупь</p>
+      <h2>Ткань можно потрогать</h2>
+      <p>Сначала тёплые простыни, потом прыжок над улицей. Руки во сне ваши.</p>
+    </section>
+
+    <section class="card scene right" id="disobey" data-hold="1.5">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle class="dot hot" cx="120" cy="32" r="3.5"/><path pathLength="1" d="M104 18A20 20 0 0 0 104 46" class="hot"/><path pathLength="1" d="M136 18A20 20 0 0 1 136 46" class="hot"/><path pathLength="1" d="M90 8A34 34 0 0 0 90 56"/><path pathLength="1" d="M150 8A34 34 0 0 1 150 56"/></svg>
+      <p class="kicker" data-time="02:34">Сон не слушается</p>
+      <h2>Посреди поля звонит телефон</h2>
+      <p>Вы его не придумывали. Придуманное слушается, непрожитое — нет.</p>
+    </section>
+
+    <section class="card scene" id="station">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle pathLength="1" cx="40" cy="32" r="26"/><path pathLength="1" d="M40 32V14" class="hot"/><path pathLength="1" d="M40 32L54 40" class="hot"/><path pathLength="1" d="M84 58H240"/></svg>
+      <p class="kicker" data-time="02:41">Непрожитое подступает</p>
+      <h2>Вокзал, и&nbsp;вы опаздываете</h2>
+      <p>Билет пустой, и куда ехать, вы не помните. В&nbsp;сценарии этого вокзала не было.</p>
+    </section>
+
+    <section class="card scene" id="hospital">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 4L96 24V44L0 62"/><path pathLength="1" d="M240 4L144 24V44L240 62"/><path pathLength="1" d="M96 24H144V44H96Z"/><circle class="dot hot" cx="120" cy="36" r="4"/></svg>
+      <p class="kicker" data-time="02:52">Ещё ближе</p>
+      <h2>Отец вас не узнаёт</h2>
+      <p>Вы откладывали этот день. Сон достал его сам.</p>
+    </section>
+
+    <section class="card scene scene-law" id="law" data-hold="1.5">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle pathLength="1" cx="92" cy="32" r="26"/><circle pathLength="1" cx="116" cy="32" r="26" class="hot fill"/></svg>
+      <p class="kicker">Закон Sleep-Shift</p>
+      <p class="law">Сон по сценарию занимает место сна, который мозг увидел бы сам.</p>
+    </section>
+
+    <section class="card scene card-breach" id="breach" data-hold="1.5">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 32H96L104 12 112 54 120 4 128 60 136 24 144 32H240" class="sig"/></svg>
+      <p class="kicker" data-time="03:12">Прорыв</p>
+      <h2 class="slip" data-text="На город падает небо">На город падает небо</h2>
+      <p>Этого не было в сценарии. Непрожитый день прорвался, и это видят все: Маша, зрители, вы.</p>
+    </section>
+
+    <section class="card scene right" id="report">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 44H240"/><path pathLength="1" d="M58 44H204" class="hot thick"/><path pathLength="1" d="M134 14V52" class="sig"/><text x="140" y="22" class="sig">03:12</text><text x="0" y="62">23:40</text><text x="240" y="62" text-anchor="end">07:30</text></svg>
+      <p class="kicker">Отчёт о ночи</p>
+      <h2>Ночь № 0417</h2>
+      <dl class="facts">
+        <div><dt>Своих снов за неделю</dt><dd>0</dd></div>
+        <div><dt>Непрожитый день</dt><dd>31 ч</dd></div>
+        <div><dt>Прорыв</dt><dd>48 с</dd></div>
+      </dl>
+      <p class="cta"><a class="btn" href="report/sleep-shift-0417.pdf" download>Забрать отчёт, PDF</a></p>
+    </section>
+
+    <!-- Что покупаете: маска один раз, план каждый месяц -->
+    <section class="card scene buy" id="buy" data-hold="0.9">
+      <img src="models/mask-still.webp" width="1100" height="645" alt="Мягкая маска Sleep-Shift, вид спереди">
+      <div class="buy-main">
+        <p class="kicker">Что вы покупаете</p>
+        <h2>Маска одна, план на выбор</h2>
+        <p class="price">14 900 ₽, один раз</p>
+      </div>
+      <div class="buy-side">
+        <p>Маска подходит ко всем планам. План отвечает за сны: сколько ночей идёт по сценарию и с кем.</p>
+        <a class="btn" href="#plans" data-go="plans">Выбрать план</a>
+      </div>
+    </section>
+
+    <!-- Планы: каждый — кусок сна на белом. -->
+    <section class="card scene plan" id="plans" data-nav="buy" data-hold="0.9">
+      <div class="plan-main">
+        <p class="kicker">Планы. Сколько ночей вы отдаёте сценарию</p>
+        <h2>Dream Lite</h2>
+        <p class="price">490 ₽/мес</p>
+        <p>2 ночи по сценарию в неделю, каталог готовых снов.</p>
+      </div>
+      <p class="cost"><b>Чем платите</b>Почти ничем: свои сны остаются почти целиком.</p>
+    </section>
+
+    <section class="card scene plan" id="plan-pro" data-nav="buy" data-hold="0.9">
+      <div class="plan-main">
+        <p class="kicker">Планы</p>
+        <h2>Shift Pro</h2>
+        <p class="price">1 490 ₽/мес</p>
+        <p>Каждая ночь по сценарию, свои сценарии и перемотка, монтаж записи.</p>
+      </div>
+      <p class="cost"><b>Чем платите</b>Свои сны пропадают к концу второй недели.</p>
+    </section>
+
+    <section class="card scene plan" id="plan-coop" data-nav="buy" data-hold="0.9">
+      <div class="plan-main">
+        <p class="kicker">Планы</p>
+        <h2>Coop</h2>
+        <p class="price">2 490 ₽/мес</p>
+        <p>Всё из Pro и общий сон до 6 человек.</p>
+      </div>
+      <p class="cost"><b>Чем платите</b>Ваши прорывы видят все участники.</p>
+    </section>
+
+    <section class="card scene plan" id="plan-stream" data-nav="buy" data-hold="0.9">
+      <div class="plan-main">
+        <p class="kicker">Планы</p>
+        <h2>Stream</h2>
+        <p class="price">0 ₽</p>
+        <p>Эфир сна, зрители голосуют за сюжет.</p>
+      </div>
+      <p class="cost"><b>Чем платите</b>Сценарий пишут зрители, права на запись у платформы.</p>
+    </section>
+
+    <!-- Дополнительно, турнир: снаружи тихо, внутри арена -->
+    <section class="card scene" id="cup" data-hold="1">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><circle class="dot" cx="20" cy="40" r="3.5"/><circle class="dot" cx="40" cy="24" r="3.5"/><circle class="dot" cx="60" cy="40" r="3.5"/><circle class="dot" cx="80" cy="24" r="3.5"/><circle class="dot" cx="100" cy="40" r="3.5"/><circle class="dot hot" cx="140" cy="40" r="3.5"/><circle class="dot hot" cx="160" cy="24" r="3.5"/><circle class="dot hot" cx="180" cy="40" r="3.5"/><circle class="dot hot" cx="200" cy="24" r="3.5"/><circle class="dot hot" cx="220" cy="40" r="3.5"/><path pathLength="1" d="M120 14V50"/></svg>
+      <p class="kicker">Дополнительно. Сонный турнир</p>
+      <h2>Десять человек спят, зал молчит</h2>
+      <p>Пять на пять, для команд с планом Coop. Маска та же, что у вас на подушке.</p>
+    </section>
+
+    <section class="card scene" id="arena" data-nav="cup" data-hold="1">
+      <svg class="ink" viewBox="0 0 240 64" aria-hidden="true"><path pathLength="1" d="M0 44H40V32H76V22H108"/><path pathLength="1" d="M240 44H200V32H164V22H132" class="hot"/></svg>
+      <p class="kicker">Сонный турнир, внутри</p>
+      <h2>Внутри — битва за один сон</h2>
+      <p>Арену строят на ходу обе команды. Прорыв одного игрока видят все: и соперники, и зал.</p>
+    </section>
+
+    <section class="card panel card-wide card-hold" id="risks" data-hold="1.2">
+      <p class="kicker">Риски</p>
+      <h2>Кому Sleep-Shift не подойдёт</h2>
+      <div class="risks">
+        <div><h3>Тем, кто переживает горе или травму</h3><p>Сценарий откладывает тяжёлое, а потом оно прорывается целиком.</p></div>
+        <div><h3>Тем, кто хочет перестать</h3><p>Мозг отвыкает видеть сны сам. Первые недели без маски ночи пустые.</p></div>
+        <div><h3>Парам, где один хочет кооп, а другой нет</h3><p>Отказ спать в общем сне легко принять за отказ от близости.</p></div>
+        <div><h3>Тем, кто хранит тайны</h3><p>Прорыв нельзя предсказать, а в коопе и эфире его видят все.</p></div>
+      </div>
+    </section>
+
+    <section class="card panel" id="faq" data-hold="1">
+      <div class="faq">
+        <h2>Вопросы перед сном</h2>
+        <dl>
+          <div><dt>Маска существует?</dt><dd>Нет. Это дизайн-фикция и учебный проект: ничего не продаётся и не собирается.</dd></div>
+          <div><dt>Что я покупаю?</dt><dd>Маску один раз и план на каждый месяц. План можно сменить, маска остаётся той же.</dd></div>
+          <div><dt>Внутри есть наушники?</dt><dd>Твёрдых нет. Только ткань и 8 мм пены, звук идёт сквозь ткань.</dd></div>
+          <div><dt>Когда начинается сценарий?</dt><dd>Не сразу. Первый час — обычный сон, потом маска перехватывает быструю фазу.</dd></div>
+          <div><dt>Кто может менять мой сон в коопе?</dt><dd>Гость ходит, говорит и трогает сам. Место и погоду меняет только с вашего разрешения.</dd></div>
+          <div><dt>Свои сны вернутся?</dt><dd>Да, через 3–6 недель после отказа от плана. Первые недели без маски ночи пустые.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="card scene card-hold card-final" id="morning" data-nav="" data-hold="1">
+      <p class="kicker" data-time="07:30">Утро</p>
+      <h2>Возьмите ночь под контроль, зная, что вы за неё отдаёте</h2>
+      <p class="cta">
+        <a class="btn" href="report/sleep-shift-0417.pdf" download>Забрать отчёт о ночи, PDF</a>
+        <a class="btn btn-ghost" href="own.html">Остаться со своими снами</a>
+      </p>
+      <p class="later">Отчёт вымышлен, но файл настоящий. Не решили? <a href="#risks" data-go="risks">Сначала прочитайте риски</a></p>
+    </section>
+
+    <!-- Футер: маска падает на подушку, над ней — всё остальное -->
+    <footer class="card end" id="end" data-nav="" data-hold="0.6">
+      <p class="end-name">Sleep-Shift</p>
+      <nav aria-label="Разделы внизу страницы">
+        <a href="#night" data-go="night">Ночь</a>
+        <a href="#buy" data-go="buy">Планы</a>
+        <a href="#cup" data-go="cup">Турнир</a>
+        <a href="#risks" data-go="risks">Риски</a>
+        <a href="#faq" data-go="faq">Вопросы</a>
+      </nav>
+      <p class="end-note">Дизайн-фикция. Устройства не существует, ничего не продаётся и не собирается.<br>Учебный проект модуля 2 «Дизайн интерактивных систем», 2026.</p>
+      <a class="end-top" href="#top" data-go="top">Наверх</a>
+    </footer>
+
+  </main>
+
+  <!-- Сравнение планов: одна строка на все четыре сцены -->
+  <nav class="planbar" id="planbar" aria-label="Все планы">
+    <div>
+      <a href="#plans" data-go="plans">Dream Lite <b>490 ₽</b></a>
+      <a href="#plan-pro" data-go="plan-pro">Shift Pro <b>1 490 ₽</b></a>
+      <a href="#plan-coop" data-go="plan-coop">Coop <b>2 490 ₽</b></a>
+      <a href="#plan-stream" data-go="plan-stream">Stream <b>0 ₽</b></a>
+    </div>
+    <p>Маска 14 900 ₽ отдельно. Цены вымышленные. Отказ от плана возвращает свои сны через 3–6 недель.</p>
+  </nav>
+</div>
+
+<!-- Высота скролла: script.js задаёт её по числу сцен -->
+<div id="track" aria-hidden="true"></div>
+
+<script type="module" src="script.js?v=15"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отчёт о ночи № 0417. Sleep-Shift, дизайн-фикция</title>
+<style>
+/* Лист A4. PDF печатает tools/make-report.sh */
+@font-face { font-family: 'Styrene A'; src: url('../fonts/StyreneAWeb-Regular.ttf'); font-weight: 400; }
+@font-face { font-family: 'Styrene A'; src: url('../fonts/StyreneAWeb-Medium.ttf'); font-weight: 500; }
+@page { size: 210mm 297mm; margin: 0; }
+* { box-sizing: border-box; }
+:root { --paper: #f4f5f4; --ink: #111312; --ink-2: #5a605d; --signal: #ff3b14; --signal-text: #c92300; }
+body { margin: 0; background: #dfe2e0; color: var(--ink); font: 400 10pt/1.42 'Styrene A', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+main { position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 12mm 14mm; background: var(--paper); overflow: hidden; }
+h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
+b, h1, h2 { font-weight: 500; }
+.fic { display: flex; justify-content: space-between; gap: 8mm; padding: 2.4mm 4mm; background: var(--ink); color: var(--paper); font-size: 9.5pt; }
+h1 { margin: 10mm 0 0 -1mm; font-size: 62pt; line-height: .92; letter-spacing: -.055em; }
+.sub { margin-top: 5mm; font-size: 12pt; }
+.night { display: block; width: 100%; margin: 9mm 0 8mm; overflow: visible; }
+.night text { font: 400 8.6pt 'Styrene A'; fill: var(--ink); }
+.cols { display: grid; grid-template-columns: 1.18fr 1fr; gap: 12mm; }
+h2 { margin-bottom: 3mm; font-size: 13pt; letter-spacing: -.01em; }
+ol { list-style: none; }
+ol li { display: grid; grid-template-columns: 14mm 1fr; padding: 1.35mm 0; }
+ol .free { color: var(--signal-text); }
+.nums div { display: flex; justify-content: space-between; align-items: baseline; padding: 1.2mm 0; }
+.nums dd { font-size: 24pt; line-height: 1.1; font-weight: 500; letter-spacing: -.03em; }
+.nums .hit { color: var(--signal-text); }
+.stamp { position: absolute; right: 16mm; bottom: 57mm; padding: 3mm 5mm 3.4mm; border: 1.1mm solid var(--signal); color: var(--signal-text); font-size: 17pt; line-height: 1.05; font-weight: 500; transform: rotate(-7deg); }
+.quit { position: absolute; left: 14mm; right: 14mm; bottom: 12mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8mm; font-size: 9.2pt; }
+.quit b { display: block; margin-bottom: 1mm; }
+@media screen and (max-width: 210mm) {
+  main { width: 100%; height: auto; padding: 16px; }
+  .fic { display: block; } h1 { font-size: 17vw; margin-top: 28px; }
+  .cols, .quit { grid-template-columns: 1fr; gap: 24px; }
+  .stamp, .quit { position: static; } .stamp { display: inline-block; margin: 28px 0; }
+  .night text { font-size: 14pt; } .night .mid { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <p class="fic"><b>Дизайн-фикция: документ вымышлен</b><span>Маски не существует, записи сна не было</span></p>
+  <h1>Ночь<br>0417</h1>
+  <p class="sub">Отчёт Sleep-Shift. Утро, 07:30</p>
+
+  <svg class="night" viewBox="0 0 688 120" role="img" aria-label="Ночь с 23:40 до 07:30: сценарий с 01:15 до 05:10, прорыв в 03:12">
+    <path d="M0 78H688" stroke="#111312"/>
+    <rect x="139" y="46" width="344" height="32" fill="#111312"/>
+    <path d="M302 78V46L306 20 311 104 316 8 321 98 326 46V78Z" fill="#ff3b14"/>
+    <text x="0" y="98">23:40</text><text x="139" y="98" class="mid">01:15</text><text x="333" y="112" style="fill:#c92300">03:12, прорыв</text><text x="483" y="98" text-anchor="middle" class="mid">05:10</text><text x="688" y="98" text-anchor="end">07:30</text>
+    <text x="139" y="36">Сон по сценарию</text><text x="688" y="66" text-anchor="end" class="mid">Обычный сон без снов</text>
+  </svg>
+
+  <div class="cols">
+    <section>
+      <h2>Что вам снилось</h2>
+      <ol>
+        <li><span>01:15</span>Дом под водой</li>
+        <li><span>01:20</span>Лес с драконом, вошла Маша</li>
+        <li><span>01:28</span>Полёт над замком</li>
+        <li><span>01:35</span>Кухня великанов</li>
+        <li><span>01:50</span>Город на ходу</li>
+        <li><span>02:05</span>Поезд по морю</li>
+        <li><span>02:20</span>Крыши и бельё</li>
+        <li class="free"><span>02:34</span>Телефон в поле. Нет в сценарии</li>
+        <li class="free"><span>02:41</span>Вокзал. Нет в сценарии</li>
+        <li class="free"><span>02:52</span>Отец в больнице. Нет в сценарии</li>
+        <li class="free"><span>03:12</span>Небо падает на город. Прорыв</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Чем вы заплатили</h2>
+      <dl class="nums">
+        <div><dt>Своих снов за неделю</dt><dd>0</dd></div>
+        <div><dt>Непрожитый день</dt><dd>31 ч</dd></div>
+        <div class="hit"><dt>Прорыв</dt><dd>48 с</dd></div>
+        <div><dt>Участник: Маша</dt><dd>1</dd></div>
+        <div><dt>Смотрели эфир</dt><dd>3</dd></div>
+      </dl>
+    </section>
+  </div>
+  <p class="stamp">Прорыв<br>видели все</p>
+
+  <div class="quit">
+    <p><b>Если отказаться</b>Свои сны вернутся через 3–6 недель. Первые недели ночи будут пустыми.</p>
+    <p><b>Если продолжить</b>Непрожитый день копится дальше. Когда он прорвётся снова, предсказать нельзя.</p>
+    <p><b>Откуда этот лист</b>Учебный проект модуля 2 «Дизайн интерактивных систем», 2026. Имена и цифры придуманы.</p>
+  </div>
+</main>
+</body>
+</html>
