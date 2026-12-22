@@ -201,7 +201,7 @@ body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски не�
 .ov-bar span { margin-left: auto; }
 .ov-track { position: relative; height: 34px; }
 .ov-strip { position: absolute; inset: 0; background-size: 100% 100%; box-shadow: 0 0 0 1px var(--white); }
-.ov-cut { position: absolute; top: 0; bottom: 0; left: 56%; width: 13%; border: 2px solid var(--signal); }
+.ov-cut { position: absolute; top: 0; bottom: 0; left: 56%; width: 13%; border: 2px solid var(--paper); }
 .ov-head-line { position: absolute; left: 0; top: -6px; bottom: -6px; width: 1px; background: var(--white); will-change: transform; }
 
 /* ===== Кнопки ===== */
