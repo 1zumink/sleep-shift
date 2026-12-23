@@ -2,7 +2,7 @@
 // Скролл решает, какая сцена на экране. Время ролика идёт само: кусок сцены играет, замедляется и замирает.
 // Рисует mask.js: отсюда он получает две текстуры и степень перехода между ними.
 import * as THREE from 'three';
-import { place, fileOf } from './clips.js?v=15';
+import { place, fileOf } from './clips.js?v=16';
 
 const FPS = 24;
 const CROSS = 0.8;        // длина перехода, в экранах

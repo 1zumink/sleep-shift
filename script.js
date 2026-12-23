@@ -1,8 +1,8 @@
 // Sleep-Shift: маска → вход → полёт сквозь текст.
 // Сглаженная позиция скролла решает, какая сцена на экране. Ролики внутри сцен играют сами (dream.js).
 
-import { CLIPS, place, fileOf } from './clips.js?v=15';
-import { createOverlays } from './overlays.js?v=15';
+import { CLIPS, place, fileOf } from './clips.js?v=16';
+import { createOverlays } from './overlays.js?v=16';
 
 // ===== Тайминги (в высотах экрана) =====
 const MASK_SCREENS = 5;     // облёт маски и вход
@@ -36,7 +36,7 @@ if (isStatic) document.documentElement.classList.add('static');
 // ===== WebGL =====
 let gl = null, dream = null;
 try {
-  const [{ createGL }, { createDream }] = await Promise.all([import('./mask.js?v=15'), import('./dream.js?v=15')]);
+  const [{ createGL }, { createDream }] = await Promise.all([import('./mask.js?v=16'), import('./dream.js?v=16')]);
   gl = createGL($('#gl'), { mobile, onMask: (ok) => { document.body.classList.add(ok ? 'mask-ready' : 'mask-none'); if (isStatic) dispatchEvent(new Event('resize')); } });
   // Быстрая проверка одного ролика без правки кода: index.html?video=video/01.mp4
   const test = params.get('video');

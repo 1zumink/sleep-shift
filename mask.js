@@ -26,7 +26,7 @@ function loadMask(url, onReady) {
       const vertexColors = !!o.geometry.attributes.color;     // мелкие детали: свет в цвете вершин
       o.material = map || vertexColors
         ? new THREE.MeshBasicMaterial({ map, vertexColors, side: THREE.DoubleSide })
-        : new THREE.MeshBasicMaterial({ color: '#ff3b14', side: THREE.DoubleSide }); // тёплая точка — единственный цвет на маске
+        : new THREE.MeshBasicMaterial({ color: '#f41c12', side: THREE.DoubleSide }); // тёплая точка — единственный цвет на маске
     });
     group.add(scene);
     onReady(true);

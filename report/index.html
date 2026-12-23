@@ -10,7 +10,7 @@
 @font-face { font-family: 'Styrene A'; src: url('../fonts/StyreneAWeb-Medium.ttf'); font-weight: 500; }
 @page { size: 210mm 297mm; margin: 0; }
 * { box-sizing: border-box; }
-:root { --paper: #f4f5f4; --ink: #111312; --ink-2: #5a605d; --signal: #ff3b14; --signal-text: #c92300; }
+:root { --paper: #f4f5f4; --ink: #111312; --ink-2: #5a605d; --signal: #f41c12; --signal-text: #c4160c; }
 body { margin: 0; background: #dfe2e0; color: var(--ink); font: 400 10pt/1.42 'Styrene A', system-ui, sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 main { position: relative; width: 210mm; height: 297mm; margin: 0 auto; padding: 12mm 14mm; background: var(--paper); overflow: hidden; }
 h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
@@ -30,7 +30,9 @@ ol .free { color: var(--signal-text); }
 .stamp { position: absolute; right: 16mm; bottom: 57mm; padding: 3mm 5mm 3.4mm; border: 1.1mm solid var(--signal); color: var(--signal-text); font-size: 17pt; line-height: 1.05; font-weight: 500; transform: rotate(-7deg); }
 .quit { position: absolute; left: 14mm; right: 14mm; bottom: 12mm; display: grid; grid-template-columns: 1.18fr 1fr; gap: 12mm; font-size: 9.2pt; }
 .quit b { display: block; margin-bottom: 1mm; }
+.fic { position: absolute; left: 14mm; bottom: 5.5mm; font-size: 7.5pt; color: var(--ink-2); }
 @media screen and (max-width: 210mm) {
+  .fic { position: static; margin-top: 24px; }
   main { width: 100%; height: auto; padding: 16px; }
   h1 { font-size: 17vw; margin-top: 28px; }
   .cols, .quit { grid-template-columns: 1fr; gap: 24px; }
@@ -47,8 +49,8 @@ ol .free { color: var(--signal-text); }
   <svg class="night" viewBox="0 0 688 120" role="img" aria-label="Ночь с 23:40 до 07:30: сценарий с 01:15 до 05:10, прорыв в 03:12">
     <path d="M0 78H688" stroke="#111312"/>
     <rect x="139" y="46" width="344" height="32" fill="#111312"/>
-    <path d="M302 78V46L306 20 311 104 316 8 321 98 326 46V78Z" fill="#ff3b14"/>
-    <text x="0" y="98">23:40</text><text x="139" y="98" class="mid">01:15</text><text x="333" y="112" style="fill:#c92300">03:12, прорыв</text><text x="483" y="98" text-anchor="middle" class="mid">05:10</text><text x="688" y="98" text-anchor="end">07:30</text>
+    <path d="M302 78V46L306 20 311 104 316 8 321 98 326 46V78Z" fill="#f41c12"/>
+    <text x="0" y="98">23:40</text><text x="139" y="98" class="mid">01:15</text><text x="333" y="112" style="fill:#c4160c">03:12, прорыв</text><text x="483" y="98" text-anchor="middle" class="mid">05:10</text><text x="688" y="98" text-anchor="end">07:30</text>
     <text x="139" y="36">Сон по сценарию</text><text x="688" y="66" text-anchor="end" class="mid">Обычный сон без снов</text>
   </svg>
 
@@ -86,6 +88,7 @@ ol .free { color: var(--signal-text); }
     <p><b>Если отказаться</b>Свои сны вернутся через 3–6 недель. Первые недели ночи будут пустыми.</p>
     <p><b>Если продолжить</b>Непрожитый день копится дальше. Когда он прорвётся снова, предсказать нельзя.</p>
   </div>
+  <p class="fic">Дизайн-фикция, 2026</p>
 </main>
 </body>
 </html>

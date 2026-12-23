@@ -236,7 +236,7 @@ for s in (1, -1):
 
 # сигнал: диск и кольцо
 signal = []
-sig_m = material('signal', color=(0, 0, 0), emit=(1, 0.044, 0.007))
+sig_m = material('signal', color=(0, 0, 0), emit=(0.905, 0.012, 0.006))
 for s in (1, -1):
     rr, aa = np.meshgrid(np.linspace(0, 0.036, 8), np.linspace(0, TAU, 49), indexing='ij')
     P = on(s * (SIG_T + rr * np.cos(aa) * 0.95), SIG_Y + rr * np.sin(aa), 0.0)

@@ -8,7 +8,7 @@
   --ink: #111312;
   --ink-2: #5a605d;
   --rule: #c9cecb;
-  --signal: #ff3b14;
+  --signal: #f41c12;
   --white: #fff;
   --cut: 28px;
   --gutter: clamp(16px, 2.2vw, 32px);
@@ -314,6 +314,13 @@ body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски не�
   .ov-stream { top: calc(var(--top-h) + 16px); bottom: auto; width: 190px; font-size: 13px; }
   .ov-chat li:nth-child(even) { display: none; }
   .ov-bar svg:nth-of-type(n+3) { display: none; }
+}
+/* Очень узко или крупный текст на телефоне: часы в строку, ряд планов выше */
+@media (max-width: 340px) {
+  .top { column-gap: 8px; white-space: nowrap; }
+  .nav a { font-size: 12px; }
+  .plan { --bar: 178px; }
+  .plan-main .kicker { white-space: normal; }
 }
 /* Низкий экран: тексты первого экрана короче, чтобы не лечь на маску */
 @media (max-height: 640px) and (min-width: 821px) { .hero .hint { display: none; } }
