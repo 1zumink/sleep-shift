@@ -80,7 +80,6 @@ button { font: inherit; color: inherit; }
 }
 .price-line::before { content: ''; position: absolute; inset: 1px; z-index: -1; background: var(--paper); clip-path: var(--shape); }
 .price-line b { display: block; margin-bottom: 4px; font-weight: 500; }
-.fic { padding-top: 12px; font-size: 12px; line-height: 1.4; color: var(--ink-2); }
 
 /* Три окна в один и тот же кадр сна */
 .peek { position: absolute; left: 0; top: 0; --s: clamp(46px, 5.4vw, 92px); }
@@ -285,7 +284,6 @@ body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски не�
   .hero-side { left: var(--gutter); width: auto; }
   .hero-side { font-size: 13px; }
   .price-line { padding: 10px 14px 12px; }
-  .fic { padding-top: 10px; }
   .callout-text, [data-anchor="clasp"] .callout-text, [data-anchor="eyes"] .callout-text { left: var(--gutter); right: var(--gutter); top: 66svh; width: auto; }
   .panel { inset: var(--top-h) 0 12px; }
   .panel h2 { font-size: 24px; }
@@ -318,7 +316,7 @@ body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски не�
   .ov-bar svg:nth-of-type(n+3) { display: none; }
 }
 /* Низкий экран: тексты первого экрана короче, чтобы не лечь на маску */
-@media (max-height: 640px) and (min-width: 821px) { .fic, .hero .hint { display: none; } }
+@media (max-height: 640px) and (min-width: 821px) { .hero .hint { display: none; } }
 
 /* ===== Статичный режим: reduced motion / ?static ===== */
 html.static .top { position: absolute; }
