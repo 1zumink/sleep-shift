@@ -160,7 +160,7 @@ body:not(.mask-ready) .peek { visibility: hidden; } /* пока маски не�
 .ink .dot { fill: rgba(255, 255, 255, .6); stroke: none; opacity: var(--draw, 1); }
 .ink .dot.hot { fill: var(--white); }
 .ink .sig { stroke: var(--signal); stroke-width: 1.5; }
-.ink .dot.sig { fill: var(--signal); stroke: none; }
+.ink .dot.sig, .ink text.sig { fill: var(--signal); stroke: none; }
 .ink text { fill: var(--white); stroke: none; font-size: 11px; opacity: var(--draw, 1); }
 
 .facts { display: flex; gap: 28px; margin: 0; }
@@ -352,7 +352,7 @@ html.static .ink .dot { fill: var(--ink-2); }
 html.static .ink .dot.hot, html.static .ink text { fill: var(--ink); }
 html.static .ink .dot.hot { stroke: none; }
 html.static .ink .sig { stroke: var(--signal); }
-html.static .ink .dot.sig { fill: var(--signal); stroke: none; }
+html.static .ink .dot.sig, html.static .ink text.sig { fill: var(--signal); stroke: none; }
 html.static .scene .btn { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 html.static .scene .btn-ghost { background: transparent; color: var(--ink); }
 html.static .still { width: min(1160px, 100%); }
